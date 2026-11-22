@@ -1,0 +1,19 @@
+# Format: <type>(optional-scope): <short-summary>
+# Contoh: feat(search): add transparent loading stepper
+#
+# Tipe yang diizinkan:
+#   feat     : Fitur baru
+#   fix      : Perbaikan bug
+#   docs     : Perubahan dokumentasi
+#   refactor : Restrukturisasi kode tanpa mengubah perilaku
+#   test     : Penambahan atau perbaikan pengujian
+#   chore    : Tugas pemeliharaan / konfigurasi
+#   perf     : Peningkatan performa
+#   revert   : Mengembalikan commit sebelumnya
+#   build    : Perubahan sistem build / dependensi
+#   ci       : Perubahan konfigurasi CI/CD
+#
+# Aturan:
+# - Gunakan kata kerja imperatif ("add", "fix", "update")
+# - Usahakan subjek <= 50 karakter
+# - Buat commit atomik (1 perubahan logis per commit)

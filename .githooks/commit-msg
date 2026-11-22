@@ -1,0 +1,43 @@
+#!/bin/sh
+# Semantic Commit Message Validator (sesuai Semantic.txt)
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$COMMIT_MSG_FILE" | tr -d '\r')
+
+# Izinkan merge atau revert otomatis dari git
+if echo "$FIRST_LINE" | grep -qE "^(Merge |Revert )"; then
+  exit 0
+fi
+
+PATTERN="^(feat|fix|docs|refactor|test|chore|perf|revert|build|ci)(\([a-z0-9._-]+\))?: .+"
+
+if ! echo "$FIRST_LINE" | grep -qE "$PATTERN"; then
+  echo ""
+  echo "ERROR: Format pesan commit tidak sesuai aturan Semantic Commit!"
+  echo "Pesan Anda : $FIRST_LINE"
+  echo ""
+  echo "Format wajib: <type>(optional-scope): <short-summary>"
+  echo "Tipe valid  : feat, fix, docs, refactor, test, chore, perf, revert, build, ci"
+  echo ""
+  echo "Contoh benar:"
+  echo "  feat(search): add transparent status banner"
+  echo "  fix(form): validate return date range"
+  echo "  docs: update README setup instructions"
+  echo ""
+  exit 1
+fi
+
+LENGTH=${#FIRST_LINE}
+if [ "$LENGTH" -gt 72 ]; then
+  echo ""
+  echo "ERROR: Subjek commit terlalu panjang ($LENGTH karakter, maksimal 72 karakter)."
+  echo "Tips: Usahakan subjek <= 50 karakter agar mudah dibaca di git log."
+  echo ""
+  exit 1
+fi
+
+if [ "$LENGTH" -gt 50 ]; then
+  echo "PERINGATAN: Subjek commit $LENGTH karakter (disarankan <= 50 karakter)."
+fi
+
+exit 0
