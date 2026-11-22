@@ -1,0 +1,102 @@
+Git Branch Naming and Commit Best Practices — Cheatsheet
+makarand mandolkar
+makarand mandolkar
+
+Follow
+3 min read
+·
+Aug 6, 2025
+
+
+
+Press enter or click to view image in full size
+
+This guide explains branch naming conventions, commit message best practices, and how to create a new branch without commit history or remove old commits for a clean pull request.
+
+1. Branch Naming Conventions
+Use clear, consistent branch names to keep your repository organized:
+
+Use lowercase with hyphens (e.g., feature/user-auth)
+Follow the format: type/short-description
+Common branch types:
+feature/ → New feature development (feature/payment-integration)
+bugfix/ → Fixing a bug (bugfix/login-error)
+hotfix/ → Urgent fix on production (hotfix/memory-leak)
+release/ → Preparing a release (release/v1.2.0)
+docs/ → Documentation changes (docs/update-readme)
+refactor/ → Code restructuring (refactor/db-layer)
+test/ → Adding or improving tests (test/api-endpoints)
+chore/ → Maintenance tasks (chore/ci-config)
+2. Writing Meaningful Commits
+A well-written commit message improves project readability and collaboration.
+
+Start with a type: feat, fix, docs, refactor, test, chore, perf, revert, build, or ci
+Format: <type>(optional-scope): <short-summary>
+Examples:
+feat(auth): add JWT-based login system
+fix(cart): prevent crash on checkout
+docs: update contributing guidelines
+Best practices:
+Use imperative verbs (“add”, “fix”, “update”)
+Keep the subject 50 characters or less
+Write a descriptive body if needed
+Make atomic commits (one logical change per commit)
+Get makarand mandolkar’s stories in your inbox
+Join Medium for free to get updates from this writer.
+
+Enter your email
+Subscribe
+
+Remember me for faster sign in
+
+3. Creating a New Branch Without Commit History
+Sometimes you need a fresh branch without old commits:
+
+# Create an orphan branch (no commit history)
+git checkout --orphan new-branch
+# Remove all existing tracked files
+git rm -rf .
+# Add only the new files you want
+echo "Fresh start" > README.md
+git add README.md
+git commit -m "Initial commit for clean branch"
+# Push this clean branch to remote
+git push origin new-branch
+4. Deleting Old Commits from a New Branch
+If you have already created a new branch, but it inherited previous commits, you can remove all of them:
+
+Option 1 — Reset to a Single New Commit
+# Switch to your new branch
+git checkout my-branch
+# Remove all commit history while keeping current files
+git checkout --orphan temp-branch
+git add .
+git commit -m "Clean start for pull request"
+# Delete old branch and rename
+git branch -D my-branch
+git branch -m my-branch
+# Push the cleaned branch
+git push --force origin my-branch
+Option 2 — Hard Reset to an Empty Commit
+git checkout my-branch
+git reset --soft $(git commit-tree HEAD^{tree} -m "Initial clean commit")
+git push --force origin my-branch
+5. Quick Git Commands
+Create and switch to a new branch:
+git checkout -b feature/my-feature
+Commit changes:
+git add . git commit -m "feat: add login feature"
+Push to remote:
+git push origin feature/my-feature
+Amend last commit:
+git commit --amend -m "fix: correct login UI bug"
+Pull with rebase (avoid merge commits):
+git pull --rebase origin main
+
+Press enter or click to view image in full size
+
+Summary
+Use descriptive, consistent branch names
+Write clear, structured commit messages
+Use --orphan or reset methods for a clean branch without history
+Keep commits small and meaningful for easier reviews
