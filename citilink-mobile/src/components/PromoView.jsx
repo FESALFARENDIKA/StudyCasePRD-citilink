@@ -16,9 +16,10 @@ import {
 } from '../data/flightData';
 import SearchSummaryCard from './SearchSummaryCard';
 
-export default function PromoView({ searchParams, onBackToSearch }) {
+export default function PromoView({ searchParams, onBackToSearch, layoutMode = 'mobile' }) {
   const [expandedId, setExpandedId] = useState(PROMOS[0].id);
   const [copiedCode, setCopiedCode] = useState('');
+  const isWeb = layoutMode === 'web';
 
   const handleCopy = (code) => {
     if (navigator.clipboard) {
@@ -29,19 +30,25 @@ export default function PromoView({ searchParams, onBackToSearch }) {
   };
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className={isWeb ? 'space-y-5 pb-10' : 'space-y-4 pb-6'}>
       {/* Header */}
-      <div className="bg-gradient-to-br from-citilink-700 to-citilink-600 px-5 pt-5 pb-6 text-white">
+      <div
+        className={`bg-gradient-to-br from-citilink-700 to-citilink-600 text-white ${
+          isWeb ? 'rounded-3xl px-8 py-7 shadow-sm' : 'px-5 pt-5 pb-6'
+        }`}
+      >
         <div className="flex items-center gap-2">
           <Tag className="h-5 w-5 text-[#b7f366]" />
-          <h1 className="text-base font-extrabold">Informasi Promo Penerbangan</h1>
+          <h1 className={isWeb ? 'text-xl font-extrabold' : 'text-base font-extrabold'}>
+            Informasi Promo Penerbangan
+          </h1>
         </div>
-        <p className="mt-1 text-xs text-citilink-100">
+        <p className={`mt-1 text-citilink-100 ${isWeb ? 'text-sm' : 'text-xs'}`}>
           Ketentuan, periode berlaku, dan pengecekan otomatis terhadap data pencarian Anda saat ini.
         </p>
       </div>
 
-      <div className="space-y-3.5 px-4">
+      <div className={isWeb ? 'space-y-4' : 'space-y-3.5 px-4'}>
         <SearchSummaryCard
           searchParams={searchParams}
           compact
@@ -49,7 +56,7 @@ export default function PromoView({ searchParams, onBackToSearch }) {
           editLabel="Ubah Data"
         />
 
-        <div className="space-y-3">
+        <div className={isWeb ? 'grid grid-cols-1 gap-4 md:grid-cols-2' : 'space-y-3'}>
           {PROMOS.map((promo) => {
             const evaluation = evaluatePromoEligibility(promo, searchParams);
             const isExpanded = expandedId === promo.id;

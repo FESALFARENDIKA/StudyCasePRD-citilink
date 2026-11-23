@@ -45,7 +45,9 @@ export default function SearchStatusView({
   onOpenQuickEdit, // ('route' | 'date') => void
   onQuickShiftDate, // (deltaDays) => void
   onOpenPromo,
+  layoutMode = 'mobile',
 }) {
+  const isWeb = layoutMode === 'web';
   const [activeLeg, setActiveLeg] = useState('outbound'); // 'outbound' | 'inbound'
   const [selectedOutbound, setSelectedOutbound] = useState(null);
   const [selectedInbound, setSelectedInbound] = useState(null);
@@ -117,35 +119,52 @@ export default function SearchStatusView({
   }[status];
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className={isWeb ? 'space-y-5 pb-10' : 'space-y-4 pb-6'}>
       {/* Top Bar */}
-      <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-sm">
-        <button
-          type="button"
-          onClick={onCancelAndBack}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
-          aria-label="Kembali ke formulir pencarian"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-sm font-extrabold text-slate-900">
-            {status === 'searching'
-              ? 'Memproses Pencarian'
-              : status === 'success'
-              ? 'Hasil Pencarian Penerbangan'
-              : status === 'not_found'
-              ? 'Jadwal Tidak Ditemukan'
-              : 'Kendala Pencarian Tiket'}
-          </h1>
-          <p className="truncate text-[11px] text-slate-500">
-            {searchParams.origin} {isRoundTrip ? '⇄' : '→'} {searchParams.destination} •{' '}
-            {formatDateShort(searchParams.departDate)}
-          </p>
+      <div
+        className={
+          isWeb
+            ? 'flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-2xs'
+            : 'sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-sm'
+        }
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
+            onClick={onCancelAndBack}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
+            aria-label="Kembali ke formulir pencarian"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <div className="min-w-0">
+            <h1 className={`truncate font-extrabold text-slate-900 ${isWeb ? 'text-base' : 'text-sm'}`}>
+              {status === 'searching'
+                ? 'Memproses Pencarian'
+                : status === 'success'
+                ? 'Hasil Pencarian Penerbangan'
+                : status === 'not_found'
+                ? 'Jadwal Tidak Ditemukan'
+                : 'Kendala Pencarian Tiket'}
+            </h1>
+            <p className="truncate text-[11px] text-slate-500">
+              {searchParams.origin} {isRoundTrip ? '⇄' : '→'} {searchParams.destination} •{' '}
+              {formatDateShort(searchParams.departDate)}
+            </p>
+          </div>
         </div>
+        {isWeb && (
+          <button
+            type="button"
+            onClick={onCancelAndBack}
+            className="hidden rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 sm:inline-flex"
+          >
+            Kembali ke Formulir
+          </button>
+        )}
       </div>
 
-      <div className="space-y-3.5 px-4">
+      <div className={isWeb ? 'space-y-4' : 'space-y-3.5 px-4'}>
         {/* FR-06: Ringkasan Data Pencarian Selalu Terlihat */}
         <SearchSummaryCard
           searchParams={searchParams}
