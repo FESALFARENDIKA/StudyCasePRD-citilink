@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==================== PAKET STANDAR ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+% ==================== PALET WARNA CITILINK ====================
+\definecolor{CitilinkGreen}{HTML}{008641}
+\definecolor{CitilinkDark}{HTML}{005A2B}
+\definecolor{CitilinkLight}{HTML}{EEF8F1}
+\definecolor{SlateText}{HTML}{1F2937}
+\definecolor{MutedText}{HTML}{4B5563}
+\definecolor{RuleGray}{HTML}{D1D5DB}
+
+\color{SlateText}
+
+% ==================== GAYA HEADING ====================
+\titleformat{\section}
+  {\Large\bfseries\color{CitilinkDark}}
+  {\thesection.}{0.6em}{}
+  [\vspace{-0.4em}\color{CitilinkGreen}\rule{\textwidth}{0.8pt}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{CitilinkGreen}}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{SlateText}}
+  {}{0em}{}
+
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{0.7em}{0.2em}
+
+% ==================== LIST & TABEL ====================
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ==================== HEADER & FOOTER ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textsf{PRD v1.0 --- Citilink Mobile}}
+\fancyhead[R]{\small\color{MutedText}\textsf{Transparansi Status Pencarian Tiket}}
+\fancyfoot[L]{\small\color{MutedText}\textsf{Rekayasa Interaksi C --- Fesal Farendika}}
+\fancyfoot[R]{\small\color{MutedText}\textsf{Halaman \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% ==================== KOTAK SOROTAN SEDERHANA ====================
+\newcommand{\calloutbox}[2]{%
+  \vspace{0.4em}
+  \noindent\setlength{\fboxsep}{9pt}%
+  \colorbox{CitilinkLight}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      {\bfseries\color{CitilinkDark}#1}\par\vspace{0.25em}#2%
+    }%
+  }%
+  \vspace{0.4em}
+}
+
+% ==================== DOKUMEN UTAMA ====================
+\begin{document}
+\thispagestyle{plain}
+
+% ----- BLOK JUDUL (SESUAI FORMAT PRD.md.docx) -----
+\begin{center}
+  {\LARGE\bfseries\color{CitilinkDark} PRODUCT REQUIREMENTS DOCUMENT (PRD)}\\[0.45em]
+  {\large\bfseries\color{CitilinkGreen} Fitur: Transparansi Status Pencarian dan Pemulihan Kendala Tiket --- Citilink Mobile}
+\end{center}
+
+\vspace{0.5em}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{CitilinkDark}}p{3.4cm} X >{\bfseries\color{CitilinkDark}}p{2.6cm} X@{}}
+  \toprule
+  \rowcolor{CitilinkLight}
+  Versi & 1.0 & Disusun oleh & Fesal Farendika \\
+  Status & Draft & NIM & 202310370311337 \\
+  \rowcolor{CitilinkLight}
+  Produk & Citilink Mobile & Kelas & Rekayasa Interaksi C \\
+  Jenis Produk & \multicolumn{3}{l}{Pengembangan fitur pengalaman pengguna (UX) pada aplikasi mobile} \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+
+% ============================================================
+\section{Product Overview}
+
+\subsection{Latar Belakang}
+Citilink Mobile merupakan aplikasi yang digunakan pengguna untuk mencari informasi penerbangan, termasuk menentukan rute, tanggal keberangkatan, dan tanggal kepulangan. Dalam proses pencarian tiket pulang-pergi (PP), pengguna perlu memasukkan informasi perjalanan sebelum menjalankan pencarian dan melihat pilihan penerbangan yang tersedia.
+
+Berdasarkan hasil UX Research pada Worksheet 5, ditemukan bahwa salah satu kendala yang dialami pengguna adalah proses pencarian yang membutuhkan waktu lama tanpa informasi status yang cukup jelas. Responden U1 menyampaikan bahwa aplikasi hanya menampilkan gambar \textit{loading} dan tulisan masih mencari, sehingga pengguna tidak mengetahui apakah sistem masih memproses pencarian atau sedang mengalami kendala.
+
+Kondisi tersebut membuat pengguna merasa tidak yakin ketika menunggu hasil pencarian. Pengguna juga membutuhkan informasi mengenai alasan hasil penerbangan belum muncul dan tindakan yang dapat dilakukan selanjutnya. Bahkan, pengguna dapat mempertimbangkan aplikasi lain apabila proses pencarian berlangsung terlalu lama.
+
+Temuan tersebut diperkuat melalui \textit{Empathy Map} dan \textit{User Journey Map} pada Worksheet 6 dan Worksheet 7. Pengguna membutuhkan informasi status pencarian yang transparan, penjelasan kendala menggunakan bahasa sederhana, serta arahan tindakan yang dapat membantu melanjutkan pencarian.
+
+Oleh karena itu, PRD ini mengusulkan pengembangan fitur \textbf{Transparansi Status Pencarian dan Pemulihan Kendala} pada Citilink Mobile. Fitur ini berfokus pada pemberian umpan balik selama pencarian berlangsung, penjelasan ketika hasil tidak muncul, dan kemudahan pengguna untuk melanjutkan pencarian.
+
+\subsection{Product Vision}
+Mewujudkan pengalaman pencarian tiket penerbangan yang informatif dan memberikan kepastian kepada pengguna melalui informasi status yang transparan, pesan kendala yang mudah dipahami, serta langkah pemulihan yang jelas ketika pencarian tidak berjalan sesuai harapan.
+
+\subsection{Target Pengguna}
+Target pengguna utama adalah pengguna Citilink Mobile yang melakukan pencarian penerbangan, khususnya mahasiswa atau pengguna sesekali yang mencari tiket untuk perjalanan pribadi seperti pulang kampung atau liburan.
+
+Karakteristik target pengguna:
+\begin{itemize}
+  \item Menggunakan \textit{smartphone} untuk mencari informasi penerbangan.
+  \item Tidak selalu menggunakan Citilink Mobile secara rutin.
+  \item Melakukan pencarian dengan memasukkan kota asal, kota tujuan, tanggal keberangkatan, dan tanggal kepulangan.
+  \item Membutuhkan informasi jadwal dan harga penerbangan yang sesuai dengan rencana perjalanan.
+  \item Membutuhkan kepastian ketika proses pencarian berlangsung lama atau hasil tidak muncul.
+\end{itemize}
+
+% ============================================================
+\section{User Problem}
+
+Berdasarkan hasil wawancara, \textit{Empathy Map}, dan \textit{User Journey Map} pada worksheet sebelumnya, ditemukan beberapa permasalahan yang berkaitan dengan pengalaman pencarian tiket:
+\begin{enumerate}
+  \item Pengguna tidak mengetahui apakah proses pencarian masih berlangsung atau sedang mengalami kendala ketika \textit{loading} berlangsung lama.
+  \item Informasi yang ditampilkan selama proses pencarian belum memberikan kepastian yang cukup kepada pengguna.
+  \item Pengguna tidak mengetahui alasan hasil penerbangan belum muncul, misalnya apakah jadwal tidak tersedia atau terdapat kendala dalam proses pencarian.
+  \item Pengguna membutuhkan petunjuk yang jelas mengenai tindakan selanjutnya ketika pencarian tidak memberikan hasil seperti yang diharapkan.
+  \item Pengguna berpotensi meninggalkan aplikasi dan mempertimbangkan layanan maskapai atau aplikasi tiket lain ketika proses pencarian terlalu lama.
+  \item Sebagian pengguna mengalami kebingungan ketika informasi promo yang diharapkan tidak muncul dan ketentuan promo tidak dipahami dengan jelas.
+\end{enumerate}
+
+\subsection*{Problem Statement}
+\calloutbox{Problem Statement}{%
+Pengguna Citilink Mobile membutuhkan informasi status pencarian yang jelas, penjelasan kendala yang mudah dipahami, dan arahan tindakan selanjutnya karena mereka mengalami ketidakpastian ketika proses pencarian tiket berlangsung lama atau hasil penerbangan belum muncul.%
+}
+
+\subsection*{User Needs Statement}
+\calloutbox{User Needs Statement (Format Standar)}{%
+\textbf{[Pengguna Citilink Mobile yang mencari tiket PP]} butuh cara untuk \textbf{[melihat status pencarian yang transparan, memahami penyebab hasil belum muncul, dan memulihkan pencarian tanpa mengisi ulang data]} agar bisa \textbf{[menemukan jadwal penerbangan dengan pasti tanpa kebingungan atau berpindah ke aplikasi lain]}.%
+}
+
+\subsection*{Design Challenge}
+Bagaimana Citilink Mobile dapat memberikan umpan balik yang jelas dan menyediakan langkah pemulihan ketika pencarian tiket mengalami kendala agar pengguna tetap memahami kondisi pencarian dan mengetahui tindakan yang perlu dilakukan?
+
+% ============================================================
+\section{User Persona}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{CitilinkDark}}p{4.2cm} X@{}}
+  \toprule
+  \rowcolor{CitilinkLight}
+  Nama & Teddy Febriansyah (nama samaran) \\
+  Usia & 20 tahun \\
+  \rowcolor{CitilinkLight}
+  Pekerjaan & Mahasiswa \\
+  Produk yang digunakan & Citilink Mobile \\
+  \bottomrule
+\end{tabularx}
+
+\subsubsection*{Karakteristik}
+\begin{itemize}
+  \item Sesekali menggunakan Citilink Mobile untuk mengecek dan mencari tiket penerbangan.
+  \item Menggunakan aplikasi ketika memiliki rencana perjalanan, seperti pulang kampung atau liburan.
+  \item Memasukkan kota asal, kota tujuan, tanggal keberangkatan, dan tanggal kepulangan ketika mencari tiket PP.
+  \item Memperhatikan pilihan jadwal dan harga penerbangan.
+  \item Membutuhkan informasi yang jelas ketika hasil pencarian tidak muncul sesuai harapan.
+\end{itemize}
+
+\subsubsection*{Goals}
+\begin{itemize}
+  \item Menemukan jadwal penerbangan yang sesuai dengan rute dan tanggal perjalanan.
+  \item Memahami hasil pencarian tanpa harus menunggu dalam ketidakpastian.
+  \item Mengetahui apakah pencarian masih berlangsung atau mengalami kendala.
+  \item Menentukan tindakan selanjutnya ketika hasil pencarian belum muncul.
+  \item Memperoleh informasi penerbangan dan promo yang mudah dipahami.
+\end{itemize}
+
+\subsubsection*{Pain Points}
+\begin{itemize}
+  \item Tidak mengetahui apakah proses pencarian masih berjalan atau mengalami \textit{error}.
+  \item Tidak memperoleh penjelasan yang cukup ketika hasil penerbangan belum muncul.
+  \item Bingung menentukan apakah perlu menunggu, memeriksa data, atau mencoba pencarian kembali.
+  \item Dapat mempertimbangkan aplikasi lain ketika pencarian berlangsung terlalu lama.
+\end{itemize}
+
+\subsubsection*{Needs}
+\begin{itemize}
+  \item Indikator status pencarian yang informatif dan transparan.
+  \item Penjelasan kendala menggunakan bahasa sederhana.
+  \item Petunjuk tindakan lanjutan yang jelas dan praktis.
+  \item Kemudahan mencoba kembali tanpa mengisi ulang seluruh data pencarian.
+  \item Alur pencarian tiket yang tetap sederhana dan mudah dipahami.
+\end{itemize}
+
+\noindent{\small\textit{\textbf{Dasar Persona:} Persona disusun berdasarkan sintesis hasil wawancara U1--U5 dan Empathy Map pada Worksheet 5 dan Worksheet 6. Nama Teddy Febriansyah merupakan nama samaran yang digunakan dalam dokumentasi persona.}}
+
+% ============================================================
+\section{Product Goals}
+
+Produk memiliki tujuan sebagai berikut:
+\begin{enumerate}
+  \item Memberikan informasi status pencarian tiket yang jelas selama proses berlangsung.
+  \item Membantu pengguna memahami kondisi ketika hasil pencarian belum muncul.
+  \item Mengurangi ketidakpastian pengguna ketika proses pencarian membutuhkan waktu lebih lama.
+  \item Memberikan arahan tindakan yang dapat dilakukan ketika terjadi kendala pencarian.
+  \item Memudahkan pengguna melanjutkan pencarian tanpa mengulang seluruh pengisian data.
+  \item Mempertahankan alur pencarian yang sederhana dan mudah dipahami.
+  \item Mendukung transparansi informasi promo sebagai kebutuhan pendukung pengalaman pencarian.
+\end{enumerate}
+
+\subsection*{Success Metrics}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.8cm}@{}}
+  \toprule
+  \rowcolor{CitilinkGreen}
+  {\bfseries\color{white} Indikator} & {\bfseries\color{white} Target Awal} \\
+  \midrule
+  Pengguna dapat membedakan status pencarian yang berlangsung, berhasil, dan mengalami kendala & Divalidasi melalui \textit{usability testing} \\
+  \rowcolor{CitilinkLight}
+  Pengguna dapat memahami pesan kendala yang ditampilkan & Divalidasi melalui \textit{usability testing} \\
+  Pengguna dapat menentukan tindakan selanjutnya ketika pencarian mengalami kendala & Divalidasi melalui \textit{usability testing} \\
+  \rowcolor{CitilinkLight}
+  Pengguna dapat mencoba kembali pencarian tanpa mengisi ulang seluruh data & Divalidasi melalui pengujian alur \\
+  Pengguna dapat menemukan informasi rute dan tanggal yang telah dimasukkan & Divalidasi melalui \textit{usability testing} \\
+  \rowcolor{CitilinkLight}
+  Tingkat keberhasilan penyelesaian skenario pencarian tiket & Diukur melalui \textit{usability testing} \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.3em}
+\noindent{\small\textit{\textbf{Catatan:} Target numerik belum ditetapkan karena penelitian sebelumnya belum mengukur baseline keberhasilan, durasi pencarian, atau tingkat kesalahan secara kuantitatif. Target merupakan hipotesis awal dan dapat ditentukan setelah pengujian awal dilakukan.}}
+
+% ============================================================
+\section{Functional Requirements}
+
+\subsection*{FR-01: Pengisian Data Pencarian Penerbangan}
+Sistem harus memungkinkan pengguna memasukkan informasi penerbangan sebelum menjalankan pencarian tiket.
+
+\textbf{Data pencarian terdiri dari:}
+\begin{itemize}
+  \item Kota atau bandara asal.
+  \item Kota atau bandara tujuan.
+  \item Tanggal keberangkatan.
+  \item Tanggal kepulangan.
+  \item Jenis perjalanan pulang-pergi (PP).
+\end{itemize}
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Pengguna dapat memilih kota atau bandara asal dan tujuan.
+  \item Pengguna dapat menentukan tanggal keberangkatan dan kepulangan.
+  \item Sistem memvalidasi kelengkapan informasi yang diperlukan sebelum pencarian dijalankan.
+  \item Sistem menampilkan kembali informasi pencarian yang telah dipilih.
+  \item Pengguna dapat memeriksa dan mengubah informasi sebelum menjalankan pencarian.
+\end{itemize}
+
+\subsection*{FR-02: Informasi Status Pencarian}
+Sistem harus menampilkan informasi status selama proses pencarian tiket berlangsung.
+
+\textbf{Status pencarian meliputi:}
+\begin{itemize}
+  \item \textbf{Sedang Mencari:} Sistem sedang memproses permintaan pencarian penerbangan.
+  \item \textbf{Pencarian Berhasil:} Sistem telah memperoleh hasil penerbangan untuk ditampilkan.
+  \item \textbf{Jadwal Tidak Ditemukan:} Sistem tidak memperoleh jadwal penerbangan yang sesuai dengan kriteria pencarian.
+  \item \textbf{Terjadi Kendala:} Sistem tidak dapat menyelesaikan pencarian karena terdapat kendala dalam proses.
+\end{itemize}
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Status pencarian ditampilkan pada area yang mudah dilihat pengguna.
+  \item Informasi status diperbarui sesuai kondisi proses pencarian.
+  \item Sistem tidak boleh menampilkan status berhasil sebelum hasil pencarian tersedia.
+  \item Sistem harus membedakan kondisi pencarian yang masih berlangsung dengan kondisi pencarian yang gagal atau tidak menemukan jadwal.
+  \item Status yang ditampilkan harus menggunakan bahasa sederhana dan mudah dipahami.
+\end{itemize}
+
+\subsection*{FR-03: Indikator Proses Pencarian}
+Sistem harus memberikan umpan balik kepada pengguna selama proses pencarian berlangsung.
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Sistem menampilkan indikator bahwa pencarian sedang berjalan.
+  \item Indikator dilengkapi keterangan yang menjelaskan kondisi pencarian.
+  \item Informasi yang ditampilkan tidak hanya berupa animasi \textit{loading} tanpa penjelasan.
+  \item Jika pencarian masih berlangsung, sistem tetap menampilkan status tersebut.
+  \item Jika terjadi kendala, sistem mengubah informasi yang ditampilkan sesuai kondisi pencarian.
+\end{itemize}
+
+\subsection*{FR-04: Pesan Kendala Pencarian}
+Sistem harus menampilkan pesan ketika pencarian tidak dapat diselesaikan atau hasil penerbangan belum tersedia.
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Pesan menjelaskan kondisi yang terjadi berdasarkan informasi yang diketahui sistem.
+  \item Pesan menggunakan bahasa sederhana dan tidak hanya menampilkan kode teknis.
+  \item Pesan membedakan kondisi jadwal tidak ditemukan dengan kegagalan proses pencarian.
+  \item Sistem memberikan informasi apabila pengguna perlu memeriksa kembali data pencarian.
+  \item Sistem tidak menampilkan penyebab yang belum dapat dipastikan oleh sistem.
+\end{itemize}
+
+\subsection*{FR-05: Pemulihan Pencarian}
+Sistem harus menyediakan pilihan tindakan lanjutan ketika pencarian mengalami kendala.
+
+\textbf{Pilihan tindakan meliputi:}
+\begin{itemize}
+  \item Mencoba pencarian kembali.
+  \item Mengubah kota asal atau tujuan.
+  \item Mengubah tanggal keberangkatan atau kepulangan.
+  \item Kembali ke formulir pencarian.
+\end{itemize}
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Pilihan tindakan ditampilkan dengan label yang mudah dipahami.
+  \item Pengguna dapat mencoba kembali pencarian dari kondisi kendala.
+  \item Sistem mempertahankan data pencarian sebelumnya jika memungkinkan.
+  \item Pengguna tidak perlu mengisi ulang seluruh informasi apabila hanya ingin mengulangi pencarian dengan data yang sama.
+\end{itemize}
+
+\subsection*{FR-06: Ringkasan Data Pencarian}
+Sistem harus menyediakan informasi ringkas mengenai data penerbangan yang dimasukkan pengguna.
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Menampilkan kota atau bandara asal.
+  \item Menampilkan kota atau bandara tujuan.
+  \item Menampilkan tanggal keberangkatan.
+  \item Menampilkan tanggal kepulangan.
+  \item Memungkinkan pengguna memeriksa kembali informasi sebelum pencarian dijalankan.
+  \item Memungkinkan pengguna mengubah informasi pencarian apabila terdapat kesalahan.
+\end{itemize}
+
+\subsection*{FR-07: Informasi Promo}
+Sistem harus menyajikan informasi promo penerbangan secara jelas apabila promo tersedia.
+
+\textbf{Ketentuan:}
+\begin{itemize}
+  \item Informasi promo mencantumkan syarat dan ketentuan yang berlaku.
+  \item Informasi promo mencantumkan periode berlakunya.
+  \item Informasi rute atau penerbangan yang memenuhi ketentuan promo ditampilkan apabila tersedia.
+  \item Informasi harus membantu pengguna memahami alasan promo dapat atau tidak dapat digunakan berdasarkan ketentuan yang tersedia.
+\end{itemize}
+\noindent{\small\textit{Catatan: Fitur ini merupakan kebutuhan pendukung dan bukan fokus utama pengembangan tahap pertama.}}
+
+% ============================================================
+\section{Non-Functional Requirements}
+
+\subsection*{NFR-01: Usability}
+\begin{itemize}
+  \item Informasi status pencarian harus mudah ditemukan dan dipahami.
+  \item Pesan kendala harus menggunakan bahasa sederhana.
+  \item Pilihan tindakan lanjutan harus mudah dikenali.
+  \item Pengguna dapat memahami kondisi pencarian tanpa memerlukan pengetahuan teknis.
+  \item Alur pencarian tidak menambah langkah yang tidak diperlukan.
+\end{itemize}
+
+\subsection*{NFR-02: Performance}
+\begin{itemize}
+  \item Sistem harus memberikan respons terhadap permintaan pencarian.
+  \item Informasi status harus diperbarui sesuai perkembangan proses pencarian.
+  \item Tampilan tidak boleh membuat pengguna menganggap pencarian berhasil ketika sistem masih memproses.
+  \item Kinerja pencarian perlu dievaluasi melalui pengujian waktu respons pada tahap pengembangan.
+\end{itemize}
+
+\subsection*{NFR-03: Reliability}
+\begin{itemize}
+  \item Informasi status harus sesuai dengan kondisi proses pencarian yang sebenarnya.
+  \item Sistem harus menghindari tampilan status yang saling bertentangan.
+  \item Data pencarian yang sedang digunakan harus tetap tersedia ketika pengguna memilih tindakan pemulihan, selama kondisi sistem memungkinkan.
+  \item Kegagalan proses pencarian harus ditangani dengan pesan yang sesuai.
+\end{itemize}
+
+\subsection*{NFR-04: Compatibility}
+\begin{itemize}
+  \item Fitur dapat digunakan pada perangkat yang mendukung aplikasi Citilink Mobile.
+  \item Tampilan informasi status dan pesan kendala harus menyesuaikan ukuran layar perangkat.
+  \item Elemen interaksi harus dapat digunakan melalui antarmuka mobile.
+\end{itemize}
+
+\subsection*{NFR-05: Security}
+\begin{itemize}
+  \item Informasi pencarian pengguna harus diproses sesuai mekanisme keamanan aplikasi.
+  \item Data pengguna tidak boleh ditampilkan kepada pengguna lain yang tidak berwenang.
+  \item Pengelolaan data pencarian harus mengikuti kebijakan keamanan dan privasi aplikasi.
+\end{itemize}
+
+\subsection*{NFR-06: Accessibility}
+\begin{itemize}
+  \item Teks status dan pesan kendala harus mudah dibaca.
+  \item Informasi status tidak boleh hanya dibedakan menggunakan warna.
+  \item Tombol tindakan harus memiliki label yang jelas.
+  \item Ukuran dan penempatan elemen interaksi harus mendukung penggunaan melalui perangkat mobile.
+\end{itemize}
+
+% ============================================================
+\section{Business Rules}
+
+\begin{enumerate}
+  \item Pengguna harus memasukkan informasi rute dan tanggal yang diperlukan sebelum menjalankan pencarian.
+  \item Tanggal keberangkatan dan tanggal kepulangan harus sesuai dengan aturan perjalanan yang berlaku pada sistem.
+  \item Status pencarian harus mengikuti kondisi proses yang sebenarnya.
+  \item Sistem hanya menampilkan status pencarian berhasil apabila hasil penerbangan telah tersedia.
+  \item Sistem membedakan hasil jadwal tidak ditemukan dengan kegagalan proses pencarian.
+  \item Pesan kendala hanya boleh menjelaskan penyebab yang dapat diketahui atau diverifikasi oleh sistem.
+  \item Pengguna dapat mencoba kembali pencarian ketika proses sebelumnya mengalami kendala.
+  \item Data pencarian sebelumnya dipertahankan apabila pengguna memilih tindakan mencoba kembali dan sistem memungkinkan.
+  \item Jika pengguna mengubah rute atau tanggal, sistem menjalankan pencarian berdasarkan informasi terbaru.
+  \item Informasi promo hanya ditampilkan sebagai informasi yang berlaku berdasarkan syarat dan periode yang ditentukan.
+\end{enumerate}
+
+% ============================================================
+\section{User Stories}
+
+\textbf{US-01: Melihat Status Pencarian}\\
+Sebagai pengguna Citilink Mobile, saya ingin melihat status pencarian tiket secara jelas agar saya mengetahui apakah sistem masih memproses pencarian atau sedang mengalami kendala.
+
+\textbf{US-02: Memahami Pesan Kendala}\\
+Sebagai pengguna Citilink Mobile, saya ingin mendapatkan penjelasan ketika hasil pencarian tidak muncul agar saya dapat memahami kondisi yang terjadi tanpa harus menebak-nebak penyebabnya.
+
+\textbf{US-03: Mendapatkan Arahan Tindakan}\\
+Sebagai pengguna Citilink Mobile, saya ingin mendapatkan arahan tindakan ketika pencarian mengalami kendala agar saya mengetahui langkah yang harus dilakukan selanjutnya.
+
+\textbf{US-04: Mencoba Kembali Pencarian}\\
+Sebagai pengguna Citilink Mobile, saya ingin mencoba kembali pencarian tanpa mengisi ulang seluruh data agar saya dapat melanjutkan pencarian dengan lebih mudah.
+
+\textbf{US-05: Memeriksa Data Penerbangan}\\
+Sebagai pengguna Citilink Mobile, saya ingin memeriksa kembali kota asal, kota tujuan, tanggal keberangkatan, dan tanggal kepulangan agar informasi pencarian sesuai dengan rencana perjalanan saya.
+
+\textbf{US-06: Memahami Informasi Promo}\\
+Sebagai pengguna Citilink Mobile, saya ingin melihat syarat dan periode berlaku promo dengan jelas agar saya dapat mengetahui apakah promo tersebut sesuai dengan perjalanan yang saya rencanakan.
+
+% ============================================================
+\section{Scope}
+
+\subsection*{In Scope}
+Pengembangan tahap pertama difokuskan pada:
+\begin{itemize}
+  \item Informasi status pencarian tiket.
+  \item Indikator proses pencarian yang informatif.
+  \item Pembedaan status pencarian berlangsung, berhasil, jadwal tidak ditemukan, dan terjadi kendala.
+  \item Pesan kendala menggunakan bahasa sederhana.
+  \item Petunjuk tindakan lanjutan ketika pencarian mengalami kendala.
+  \item Pilihan mencoba kembali pencarian.
+  \item Pilihan mengubah rute dan tanggal pencarian.
+  \item Mempertahankan data pencarian sebelumnya ketika memungkinkan.
+  \item Ringkasan informasi rute dan tanggal perjalanan.
+\end{itemize}
+
+\subsection*{Out of Scope}
+Fitur berikut tidak menjadi fokus pengembangan tahap pertama:
+\begin{itemize}
+  \item Perubahan menyeluruh desain antarmuka Citilink Mobile.
+  \item Pengembangan ulang sistem pemesanan dan pembayaran tiket.
+  \item Pengembangan sistem pembayaran dan \textit{refund}.
+  \item Pengelolaan akun dan profil pengguna.
+  \item Program loyalitas atau keanggotaan.
+  \item Pengembangan \textit{chatbot} berbasis AI.
+  \item Perubahan sistem \textit{backend} maskapai secara menyeluruh.
+  \item Integrasi dengan aplikasi pemesanan tiket pihak ketiga.
+  \item Pengembangan sistem rekomendasi harga penerbangan.
+  \item Pengembangan fitur promo secara menyeluruh.
+\end{itemize}
+\noindent{\small\textit{Catatan: Informasi promo tetap dicatat sebagai kebutuhan pendukung, tetapi implementasi lengkapnya dapat dipertimbangkan pada tahap pengembangan berikutnya.}}
+
+% ============================================================
+\section{Assumptions \& Dependencies}
+
+\subsection*{Assumptions}
+\begin{itemize}
+  \item Pengguna telah memiliki akses ke aplikasi Citilink Mobile.
+  \item Pengguna menggunakan aplikasi melalui perangkat mobile.
+  \item Pengguna telah mengetahui informasi dasar perjalanan yang akan dicari.
+  \item Pengguna melakukan pencarian tiket dengan memasukkan kota asal, tujuan, dan tanggal perjalanan.
+  \item Sistem pencarian memiliki informasi yang dapat digunakan untuk menentukan status proses.
+  \item Sistem dapat membedakan kondisi pencarian yang masih berjalan, berhasil, tidak menemukan jadwal, dan mengalami kendala.
+  \item Penyebab teknis suatu kendala tidak selalu dapat diketahui secara langsung oleh sistem, sehingga pesan harus disesuaikan dengan informasi yang tersedia.
+\end{itemize}
+
+\subsection*{Dependencies}
+\begin{itemize}
+  \item Sistem pencarian penerbangan Citilink.
+  \item Layanan data jadwal dan ketersediaan penerbangan.
+  \item Layanan pemrosesan permintaan pencarian.
+  \item Mekanisme penanganan kesalahan pada proses pencarian.
+  \item Antarmuka aplikasi Citilink Mobile.
+  \item Koneksi jaringan pengguna.
+  \item Layanan informasi promo apabila fitur pendukung promo dikembangkan.
+\end{itemize}
+
+% ============================================================
+\section{Expected Deliverables}
+
+Implementasi fitur diharapkan menghasilkan:
+\begin{enumerate}
+  \item Tampilan formulir pencarian tiket pulang-pergi.
+  \item Tampilan ringkasan data pencarian.
+  \item Tampilan indikator proses pencarian.
+  \item Tampilan status pencarian yang sedang berlangsung.
+  \item Tampilan hasil pencarian penerbangan.
+  \item Tampilan informasi ketika jadwal penerbangan tidak ditemukan.
+  \item Tampilan pesan ketika proses pencarian mengalami kendala.
+  \item Pilihan tindakan untuk mencoba kembali pencarian.
+  \item Pilihan tindakan untuk mengubah rute dan tanggal.
+  \item Mekanisme mempertahankan data pencarian sebelumnya apabila memungkinkan.
+  \item Tampilan informasi promo dan ketentuannya sebagai pengembangan pendukung.
+\end{enumerate}
+
+% ============================================================
+\section{Product Acceptance Criteria}
+
+Fitur dinyatakan memenuhi kebutuhan produk apabila:
+\begin{enumerate}
+  \item Pengguna dapat memasukkan kota asal dan tujuan serta tanggal keberangkatan dan kepulangan.
+  \item Pengguna dapat memeriksa kembali informasi pencarian sebelum menjalankan pencarian.
+  \item Sistem menampilkan informasi ketika proses pencarian sedang berlangsung.
+  \item Pengguna dapat membedakan status pencarian yang sedang berlangsung dengan pencarian yang telah selesai.
+  \item Sistem menampilkan hasil ketika pencarian berhasil memperoleh jadwal penerbangan.
+  \item Sistem menampilkan informasi yang jelas ketika jadwal penerbangan tidak ditemukan.
+  \item Sistem menampilkan pesan yang mudah dipahami ketika proses pencarian mengalami kendala.
+  \item Pesan kendala memberikan arahan tindakan yang dapat dilakukan pengguna.
+  \item Pengguna dapat mencoba kembali pencarian melalui pilihan tindakan yang tersedia.
+  \item Data pencarian sebelumnya tetap tersedia ketika pengguna mencoba kembali, selama kondisi sistem memungkinkan.
+  \item Pengguna dapat mengubah rute atau tanggal untuk menjalankan pencarian baru.
+  \item Informasi status tidak hanya bergantung pada warna atau animasi \textit{loading}.
+  \item Seluruh elemen utama dapat digunakan dan dibaca melalui perangkat mobile.
+\end{enumerate}
+
+% ============================================================
+\section{Prioritas Pengembangan}
+
+Prioritas pengembangan ditentukan berdasarkan hasil UX Requirements pada Worksheet 8 dan tingkat pengaruhnya terhadap masalah utama pengguna.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.6cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{CitilinkGreen}
+  {\color{white} Prioritas} & {\bfseries\color{white} Kebutuhan} & {\bfseries\color{white} Dasar Penentuan} \\
+  \midrule
+  P1 -- Tinggi & Informasi status pencarian yang jelas & Merupakan masalah utama yang ditemukan pada U1 dan menjadi \textit{Moment of Truth} pada Worksheet 7. \\
+  \rowcolor{CitilinkLight}
+  P1 -- Tinggi & Pesan kendala yang mudah dipahami & Membantu pengguna memahami kondisi ketika hasil pencarian belum muncul. \\
+  P1 -- Tinggi & Arahan tindakan selanjutnya & Membantu pengguna menentukan langkah ketika pencarian mengalami kendala. \\
+  \rowcolor{CitilinkLight}
+  P1 -- Tinggi & Indikator proses pencarian yang informatif & Mengurangi ketidakpastian selama pengguna menunggu hasil pencarian. \\
+  P2 -- Sedang & Mempertahankan data pencarian saat mencoba kembali & Mempermudah pemulihan tanpa mengulang seluruh pengisian data. \\
+  \rowcolor{CitilinkLight}
+  P2 -- Sedang & Ringkasan dan pemeriksaan data pencarian & Mempertahankan alur pencarian dasar yang sudah dapat dipahami pengguna. \\
+  P3 -- Rendah & Informasi promo yang lebih transparan & Merupakan kebutuhan pendukung berdasarkan temuan U3, bukan fokus utama MOT. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.3em}
+\noindent\textbf{Prioritas utama:} P1 -- Transparansi status pencarian dan pemulihan kendala.
+
+% ============================================================
+\section{Risks \& Limitations}
+
+\subsection*{Risks}
+\begin{enumerate}
+  \item \textbf{Ketidaksesuaian status pencarian:} Informasi status yang ditampilkan tidak sesuai dengan kondisi proses sebenarnya dapat meningkatkan kebingungan pengguna.\\
+  \textit{Mitigasi:} Status harus bersumber dari kondisi proses pencarian yang dapat diverifikasi.
+
+  \item \textbf{Pesan kendala tidak informatif:} Pesan yang terlalu umum atau terlalu teknis dapat membuat pengguna tetap tidak memahami masalah.\\
+  \textit{Mitigasi:} Gunakan bahasa sederhana dan berikan tindakan lanjutan yang relevan.
+
+  \item \textbf{Pengulangan pencarian tidak berhasil:} Pengguna dapat mengalami kendala yang sama ketika mencoba kembali.\\
+  \textit{Mitigasi:} Tampilkan informasi kondisi pencarian dan jangan menjanjikan bahwa pengulangan selalu menyelesaikan masalah.
+
+  \item \textbf{Data pencarian tidak tersimpan:} Informasi rute dan tanggal dapat hilang ketika pengguna kembali ke formulir.\\
+  \textit{Mitigasi:} Pertahankan data pencarian sebelumnya apabila kondisi aplikasi memungkinkan.
+\end{enumerate}
+
+\subsection*{Limitations}
+\begin{itemize}
+  \item Penelitian sebelumnya menggunakan data kualitatif dari lima responden (U1--U5).
+  \item Hasil penelitian tidak mewakili seluruh pengguna Citilink Mobile.
+  \item Durasi \textit{loading} belum diukur secara kuantitatif.
+  \item Penyebab teknis proses pencarian yang lama belum dapat dipastikan dari hasil UX Research.
+  \item Pengujian terhadap solusi yang diusulkan masih perlu dilakukan melalui prototipe dan \textit{usability testing}.
+  \item Kebutuhan promo dan \textit{Customer Service} merupakan temuan pendukung, bukan fokus utama PRD ini.
+\end{itemize}
+
+\vspace{1.2em}
+\begin{center}
+  \color{CitilinkGreen}\rule{0.4\textwidth}{0.6pt}\\[0.35em]
+  {\small\bfseries\color{MutedText} End of PRD v1.0}
+\end{center}
+
+\end{document}
