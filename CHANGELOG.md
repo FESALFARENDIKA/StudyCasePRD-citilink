@@ -14,11 +14,24 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), ko
 | `v0.1.1` | 2026-11-22 | Inisialisasi Git, dokumentasi repo, Git Hooks Semantic Commit/Branch, & upload ke GitHub | `08e336f`, `e6cc94b` |
 | `v0.2.0` | 2026-11-23 | Penambahan dua tipe prototipe: pemilih **Tampilan Mobile** & **Tampilan Website** | `4406e88` |
 | `v0.3.0` | 2026-11-23 | Evaluasi PRD, konversi ke LaTeX (`PRD.tex`), kompilasi PDF (`PRD.pdf`), & pembuatan Changelog | `4a4dc7e`, `6cc6e5e` |
-| `v0.3.1` | 2026-11-23 | Pelengkapan kronologi detail seluruh iterasi pengembangan dari awal sampai saat ini | *(commit terbaru)* |
+| `v0.3.1` | 2026-11-23 | Pelengkapan kronologi detail seluruh iterasi pengembangan dari awal sampai saat ini | `a7d8f2c` |
+| `v0.4.0` | 2026-12-19 | Penambahan deployment GitHub Pages (`deploy.yml`, `base: './'`) dan PRD lengkap di `README.md` | *(commit terbaru)* |
 
 ---
 
 ## Riwayat Lengkap Iterasi (Kronologis: Awal → Saat Ini)
+
+### [0.4.0] - 2026-12-19 — Deployment GitHub Pages & PRD Lengkap di README
+**Tujuan:** Menyediakan tautan website aktif untuk pengujian dan penilaian akhir serta menyatukan dokumen PRD lengkap ke dalam `README.md`.
+
+#### Added
+- `.github/workflows/deploy.yml`: Workflow GitHub Actions otomatis untuk membangun `citilink-mobile/dist` dan menerbitkannya ke GitHub Pages (`https://fesalfarendika.github.io/StudyCasePRD-citilink/`).
+- Menambahkan konfigurasi `base: './'` pada `citilink-mobile/vite.config.js` agar seluruh aset statis termuat dengan benar di subpath GitHub Pages.
+
+#### Changed
+- Memuat isi lengkap **Product Requirements Document (PRD v1.0)** beserta tautan website live langsung ke dalam [README.md](./README.md).
+
+---
 
 ### [0.1.0] - 2026-11-22 (17:16 – 17:23 WIB) — Awal Pengembangan Prototipe
 **Tujuan:** Membangun aplikasi prototipe berdasarkan dokumen [PRD.txt](./PRD.txt) untuk mengatasi masalah ketidakpastian status pencarian dan pemulihan kendala tiket pada Citilink Mobile.
